@@ -1,0 +1,62 @@
+Steps For Deployment:
+
+1) Search EC2
+   Go to instances
+   Launch Instances
+       Name:Ins1
+       Quick start:Ubuntu
+	Select Free tier
+	Add key pair -- add name: key1
+                        .ppk  (putty file)
+        	create key pair
+        Launch Instance
+
+2) Create new Security group
+  Go to security group
+  Add security group
+	Name:security1
+	Info: security
+	Add inbound rule:  All traffic Source:Anywhere IpV4
+	Add Outbound rule: All traffic Source:Anywhere IpV4
+  Create Security Group
+
+3) Add this security group to Instance
+   Instance ---> select instance
+               Actions-->security-->change securuty group 
+   Remove any previous groups & add the one which you created
+   Launch instance
+
+4) Click on Connect
+  Select SSH client & copy public DNS
+
+5)Download winscp to upload all files from local system to aws
+In winscp,
+Host: Paste the dns copied  port:22
+Username:ubuntu
+password: for password go to advanced -->authentication --> upload .ppk file downloaded above
+Click Login
+Once Connected, upload or drag & drop your files
+
+6)Come back to aws & click connect
+Under, EC2 instance connect -->scroll down & click connect
+
+7)AWS console opens. Type following commands one by one
+sudo apt-get update
+sudo apt-get install python3-pip
+sudo apt update
+sudo apt install python3-flask
+sudo apt install python3-sklearn
+sudo apt install python3-numpy
+python3 app.py
+
+
+8)Go back to aws & click connect
+ Under, EC2 instance connect --> copy public address
+   Eg:43.204.143.247:8080 
+Paste it with port in web browser
+
+9)Dont forget to terminate instance & delete securuty group
+
+
+	
+	
